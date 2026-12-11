@@ -1,0 +1,115 @@
+<mxfile host="app.diagrams.net">
+  <diagram id="smarthome-organizado" name="SmartHome OS">
+    <mxGraphModel dx="1460" dy="713" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1600" pageHeight="1200" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="title" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f1f5f9;strokeColor=#475569;fontColor=#1f2937;fontSize=22;spacing=10;align=center;verticalAlign=middle;" value="&lt;b&gt;SMARTHOME OS — FUNCIONAMENTO DO SISTEMA&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:14px&quot;&gt;Como os dispositivos comunicam e executam as quatro funcionalidades&lt;/font&gt;" vertex="1">
+          <mxGeometry height="65" width="1520" x="40" y="25" as="geometry" />
+        </mxCell>
+        <mxCell id="computer" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e8f1fb;strokeColor=#5b8db8;fontColor=#1f2937;fontSize=15;spacing=10;align=center;verticalAlign=middle;" value="&lt;b&gt;COMPUTADOR&lt;/b&gt;&lt;br&gt;Utilizador administra o sistema&lt;br&gt;e acede remotamente" vertex="1">
+          <mxGeometry height="105" width="250" x="55" y="135" as="geometry" />
+        </mxCell>
+        <mxCell id="ssh" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff4d6;strokeColor=#d6a63b;fontColor=#1f2937;fontSize=15;spacing=10;align=center;verticalAlign=middle;" value="&lt;b&gt;SSH&lt;/b&gt;&lt;br&gt;Ligação segura ao Raspberry Pi&lt;br&gt;para configurar e gerir" vertex="1">
+          <mxGeometry height="105" width="250" x="370" y="135" as="geometry" />
+        </mxCell>
+        <mxCell id="pi" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e5f3e8;strokeColor=#5b9b68;fontColor=#1f2937;fontSize=15;spacing=10;align=center;verticalAlign=middle;" value="&lt;b&gt;RASPBERRY PI 4&lt;/b&gt;&lt;br&gt;É o equipamento principal do sistema.&lt;br&gt;&lt;br&gt;&lt;b&gt;MOSQUITTO (MQTT)&lt;/b&gt; — recebe e distribui mensagens.&lt;br&gt;&lt;b&gt;NODE-RED&lt;/b&gt; — trata os dados e aplica regras." vertex="1">
+          <mxGeometry height="145" width="390" x="700" y="115" as="geometry" />
+        </mxCell>
+        <mxCell id="devices" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f3e8ff;strokeColor=#9673b9;fontColor=#1f2937;fontSize=14;spacing=10;align=center;verticalAlign=middle;" value="&lt;b&gt;SENSORES E ATUADORES&lt;/b&gt;&lt;br&gt;Sensores: temperatura, movimento,&lt;br&gt;luz, fumo e porta.&lt;br&gt;Atuadores: luzes e ar condicionado." vertex="1">
+          <mxGeometry height="105" width="340" x="1180" y="135" as="geometry" />
+        </mxCell>
+        <mxCell id="a1" edge="1" parent="1" source="computer" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeWidth=2;strokeColor=#d6a63b;fontSize=12;labelBackgroundColor=#ffffff;" target="ssh" value="Acesso remoto">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="a2" edge="1" parent="1" source="ssh" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeWidth=2;strokeColor=#d6a63b;fontSize=12;labelBackgroundColor=#ffffff;" target="pi" value="Configurar / gerir">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="a3" edge="1" parent="1" source="devices" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeWidth=2;strokeColor=#5b9b68;fontSize=12;labelBackgroundColor=#ffffff;" target="pi" value="Dados e comandos MQTT">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="sshinfo" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fffaf0;strokeColor=#e3c36a;fontColor=#1f2937;fontSize=13;spacing=10;align=left;verticalAlign=middle;" value="&lt;b&gt;SSH:&lt;/b&gt; é usado no computador para entrar no Raspberry Pi e executar comandos de administração. Não é o protocolo usado pelos sensores para enviar dados." vertex="1">
+          <mxGeometry height="55" width="565" x="55" y="265" as="geometry" />
+        </mxCell>
+        <mxCell id="mqttinfo" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f1f8f2;strokeColor=#9bc5a2;fontColor=#1f2937;fontSize=13;spacing=10;align=left;verticalAlign=middle;" value="&lt;b&gt;MQTT:&lt;/b&gt; é a forma de trocar mensagens. O Mosquitto é o intermediário entre os dispositivos e o Node-RED." vertex="1">
+          <mxGeometry height="55" width="820" x="700" y="280" as="geometry" />
+        </mxCell>
+        <mxCell id="f1_head" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dbeafe;strokeColor=#5b8db8;fontColor=#1f2937;fontSize=16;spacing=10;align=center;verticalAlign=middle;" value="&lt;b&gt;1. MONITORIZAÇÃO EM TEMPO REAL&lt;/b&gt;" vertex="1">
+          <mxGeometry height="42" width="1490" x="55" y="360" as="geometry" />
+        </mxCell>
+        <mxCell id="f1a" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#5b8db8;fontColor=#1f2937;fontSize=14;spacing=10;align=center;verticalAlign=middle;" value="&lt;b&gt;1. Sensores&lt;/b&gt;&lt;br&gt;Leem temperatura, movimento e luz." vertex="1">
+          <mxGeometry height="92" width="390" x="70" y="418" as="geometry" />
+        </mxCell>
+        <mxCell id="f1b" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#5b8db8;fontColor=#1f2937;fontSize=14;spacing=10;align=center;verticalAlign=middle;" value="&lt;b&gt;2. Mosquitto&lt;/b&gt;&lt;br&gt;Recebe os dados através de mensagens MQTT." vertex="1">
+          <mxGeometry height="92" width="390" x="575" y="418" as="geometry" />
+        </mxCell>
+        <mxCell id="f1c" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#5b8db8;fontColor=#1f2937;fontSize=14;spacing=10;align=center;verticalAlign=middle;" value="&lt;b&gt;3. Node-RED / painel&lt;/b&gt;&lt;br&gt;Organiza e apresenta os valores atualizados." vertex="1">
+          <mxGeometry height="92" width="390" x="1080" y="418" as="geometry" />
+        </mxCell>
+        <mxCell id="f1_e1" edge="1" parent="1" source="f1a" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeWidth=2;strokeColor=#5b8db8;fontSize=12;labelBackgroundColor=#ffffff;" target="f1b" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="f1_e2" edge="1" parent="1" source="f1b" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeWidth=2;strokeColor=#5b8db8;fontSize=12;labelBackgroundColor=#ffffff;" target="f1c" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="f2_head" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ede9fe;strokeColor=#9673b9;fontColor=#1f2937;fontSize=16;spacing=10;align=center;verticalAlign=middle;" value="&lt;b&gt;2. CONTROLO REMOTO&lt;/b&gt;" vertex="1">
+          <mxGeometry height="42" width="1490" x="55" y="545" as="geometry" />
+        </mxCell>
+        <mxCell id="f2a" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#9673b9;fontColor=#1f2937;fontSize=14;spacing=10;align=center;verticalAlign=middle;" value="&lt;b&gt;1. Utilizador&lt;/b&gt;&lt;br&gt;Escolhe no painel o que quer ligar ou desligar." vertex="1">
+          <mxGeometry height="92" width="390" x="70" y="603" as="geometry" />
+        </mxCell>
+        <mxCell id="f2b" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#9673b9;fontColor=#1f2937;fontSize=14;spacing=10;align=center;verticalAlign=middle;" value="&lt;b&gt;2. Mosquitto&lt;/b&gt;&lt;br&gt;Transporta o comando MQTT até ao dispositivo." vertex="1">
+          <mxGeometry height="92" width="390" x="575" y="603" as="geometry" />
+        </mxCell>
+        <mxCell id="f2c" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#9673b9;fontColor=#1f2937;fontSize=14;spacing=10;align=center;verticalAlign=middle;" value="&lt;b&gt;3. Atuador&lt;/b&gt;&lt;br&gt;Executa a ordem: por exemplo, liga a luz." vertex="1">
+          <mxGeometry height="92" width="390" x="1080" y="603" as="geometry" />
+        </mxCell>
+        <mxCell id="f2_e1" edge="1" parent="1" source="f2a" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeWidth=2;strokeColor=#9673b9;fontSize=12;labelBackgroundColor=#ffffff;" target="f2b" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="f2_e2" edge="1" parent="1" source="f2b" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeWidth=2;strokeColor=#9673b9;fontSize=12;labelBackgroundColor=#ffffff;" target="f2c" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="f3_head" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dcfce7;strokeColor=#5b9b68;fontColor=#1f2937;fontSize=16;spacing=10;align=center;verticalAlign=middle;" value="&lt;b&gt;3. AUTOMATIZAÇÃO&lt;/b&gt;" vertex="1">
+          <mxGeometry height="42" width="1490" x="55" y="730" as="geometry" />
+        </mxCell>
+        <mxCell id="f3a" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#5b9b68;fontColor=#1f2937;fontSize=14;spacing=10;align=center;verticalAlign=middle;" value="&lt;b&gt;1. Sensor&lt;/b&gt;&lt;br&gt;Envia uma leitura, por exemplo 27 ºC." vertex="1">
+          <mxGeometry height="92" width="390" x="70" y="788" as="geometry" />
+        </mxCell>
+        <mxCell id="f3b" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#5b9b68;fontColor=#1f2937;fontSize=14;spacing=10;align=center;verticalAlign=middle;" value="&lt;b&gt;2. Node-RED&lt;/b&gt;&lt;br&gt;Compara o valor com a regra definida: acima de 25 ºC." vertex="1">
+          <mxGeometry height="92" width="390" x="575" y="788" as="geometry" />
+        </mxCell>
+        <mxCell id="f3c" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#5b9b68;fontColor=#1f2937;fontSize=14;spacing=10;align=center;verticalAlign=middle;" value="&lt;b&gt;3. Mosquitto / atuador&lt;/b&gt;&lt;br&gt;Envia a ordem para ligar o ar condicionado." vertex="1">
+          <mxGeometry height="92" width="390" x="1080" y="788" as="geometry" />
+        </mxCell>
+        <mxCell id="f3_e1" edge="1" parent="1" source="f3a" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeWidth=2;strokeColor=#5b9b68;fontSize=12;labelBackgroundColor=#ffffff;" target="f3b" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="f3_e2" edge="1" parent="1" source="f3b" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeWidth=2;strokeColor=#5b9b68;fontSize=12;labelBackgroundColor=#ffffff;" target="f3c" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="f4_head" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffedd5;strokeColor=#d97706;fontColor=#1f2937;fontSize=16;spacing=10;align=center;verticalAlign=middle;" value="&lt;b&gt;4. NOTIFICAÇÕES E ALERTAS&lt;/b&gt;" vertex="1">
+          <mxGeometry height="42" width="1490" x="55" y="915" as="geometry" />
+        </mxCell>
+        <mxCell id="f4a" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#d97706;fontColor=#1f2937;fontSize=14;spacing=10;align=center;verticalAlign=middle;" value="&lt;b&gt;1. Sensor&lt;/b&gt;&lt;br&gt;Deteta uma situação, por exemplo fumo." vertex="1">
+          <mxGeometry height="92" width="390" x="70" y="973" as="geometry" />
+        </mxCell>
+        <mxCell id="f4b" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#d97706;fontColor=#1f2937;fontSize=14;spacing=10;align=center;verticalAlign=middle;" value="&lt;b&gt;2. Node-RED&lt;/b&gt;&lt;br&gt;Identifica que é uma situação de alerta." vertex="1">
+          <mxGeometry height="92" width="390" x="575" y="973" as="geometry" />
+        </mxCell>
+        <mxCell id="f4c" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#d97706;fontColor=#1f2937;fontSize=14;spacing=10;align=center;verticalAlign=middle;" value="&lt;b&gt;3. Alerta&lt;/b&gt;&lt;br&gt;O sistema envia uma notificação / aviso ao utilizador." vertex="1">
+          <mxGeometry height="92" width="390" x="1080" y="973" as="geometry" />
+        </mxCell>
+        <mxCell id="f4_e1" edge="1" parent="1" source="f4a" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeWidth=2;strokeColor=#d97706;fontSize=12;labelBackgroundColor=#ffffff;" target="f4b" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="f4_e2" edge="1" parent="1" source="f4b" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeWidth=2;strokeColor=#d97706;fontSize=12;labelBackgroundColor=#ffffff;" target="f4c" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="legend" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f8fafc;strokeColor=#94a3b8;fontColor=#1f2937;fontSize=14;spacing=10;align=center;verticalAlign=middle;" value="&lt;b&gt;RESUMO:&lt;/b&gt; SSH = acesso e administração do Raspberry Pi. &amp;nbsp; | &amp;nbsp; Raspberry Pi = computador principal. &amp;nbsp; | &amp;nbsp; Mosquitto / MQTT = troca de mensagens. &amp;nbsp; | &amp;nbsp; Node-RED = regras e automatizações." vertex="1">
+          <mxGeometry height="55" width="1490" x="55" y="1100" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
